@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "stepMs": 40,
   "credits": "VOICEVOX:中国うさぎ",
   "events": {
@@ -8,11 +8,8 @@
       "mode": "sequence",
       "ids": [
         "001",
-        "002",
         "003",
-        "004",
-        "005",
-        "006"
+        "004"
       ]
     },
     "ready": {
@@ -93,13 +90,12 @@
       "label": "初獲得",
       "mode": "sequence",
       "ids": [
-        "027",
-        "028"
+        "027"
       ]
     },
     "duplicate": {
       "label": "重複",
-      "mode": "sequence",
+      "mode": "random",
       "ids": [
         "029",
         "030"
@@ -115,14 +111,14 @@
     },
     "locked": {
       "label": "未解放画像",
-      "mode": "sequence",
+      "mode": "random",
       "ids": [
         "033",
         "034"
       ]
     },
     "complete": {
-      "label": "全7種コンプリート",
+      "label": "全種類コンプリート",
       "mode": "sequence",
       "ids": [
         "035",
@@ -167,17 +163,24 @@
       ]
     },
     "almost": {
-      "label": "大吉以外を収集",
+      "label": "あと1枚（イラストを開いた時）",
       "mode": "sequence",
       "ids": [
         "044"
       ]
     },
     "afterComplete": {
-      "label": "コンプリート後の抽選",
+      "label": "コンプリート後の神社帰還（1回）",
       "mode": "sequence",
       "ids": [
         "045"
+      ]
+    },
+    "viewComment": {
+      "label": "イラスト鑑賞時（ランダム）",
+      "mode": "sequence",
+      "ids": [
+        "028"
       ]
     }
   },
@@ -508,7 +511,7 @@
     },
     "028": {
       "id": "028",
-      "event": "new",
+      "event": "viewComment",
       "file": "audio/028.wav",
       "originalFilename": "028_中国うさぎ（ノーマル）_あんまりじろじろ見….wav",
       "subtitle": "あんまりじろじろ見ないでね。",

@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id);
 const asset=p=>typeof USAGI_EMBEDDED_ASSETS!=='undefined'&&USAGI_EMBEDDED_ASSETS[p]?USAGI_EMBEDDED_ASSETS[p]:p.split('/').map(encodeURIComponent).join('/');
 const setBg=(el,p)=>el.style.backgroundImage='url("'+asset(p)+'")';
 const storeKey='usagi-omikuji-shrine-v2';
-let titleSeen=false,titleTimer=null,drawControl=null,revealTimer=null;
+let titleSeen=false,titleTimer=null,drawControl=null,revealTimer=null,idleVoiceTimer=null,idleVoiceSpoken=false;
 let saveOK=true,s=freshState(),current=null,busy=false,screen='title',galleryReturn='main',viewerReturn='gallery',settingsReturn='title',speechToken=0,viewerFortune=null,galleryFilter='all',galleryPage=0;
 try{const old=localStorage.getItem(storeKey)||localStorage.getItem('usagi-omikuji-shrine-v1');if(old)s=validateState(JSON.parse(old));}catch(e){saveOK=false;}
 function updateStats(){const t=totalDraws(s),c=unlockedCount(s);$('total').textContent=t;$('collected').textContent=c;$('galleryCount').textContent=c+'/'+GALLERY_ITEMS.length;$('collectTotal').textContent=GALLERY_ITEMS.length;$('titleTotal').textContent=GALLERY_ITEMS.length;}
@@ -13,16 +13,47 @@ for(const el of document.querySelectorAll('[data-asset]'))el.src=asset(el.datase
 setBg($('scenery'),'assets/shrine.png');setBg($('cardArt'),'assets/card.png');
 const sound=new ShrineAudio(asset);
 const rig=new UsagiSprite($('character'),USAGI_CONFIG);rig.expression('normal');
-const player=new UsagiVoicePlayer(rig,USAGI_VOICES,{subtitle:$('subtitle'),onLine:()=>{$('voiceStatus').textContent='音声再生中';$('skipVoice').disabled=false;},onStatus:(v)=>{$('voiceStatus').textContent=v.startsWith('音声再生エラー')?'音声を再生できませんでした':v==='再生完了'?'':' ';if(v==='停止'||v==='再生完了')$('skipVoice').disabled=true;},onFinish:()=>{$('skipVoice').disabled=true;}});
+const player=new UsagiVoicePlayer(rig,USAGI_VOICES,{subtitle:$('subtitle'),onLine:()=>{$('voiceStatus').textContent='音声再生中';$('skipVoice').disabled=false;},onStatus:(v)=>{$('voiceStatus').textContent=v.startsWith('音声再生エラー')?'音声を再生できませんでした':v==='再生完了'?'':' ';if(v==='停止'||v==='再生完了'||v.startsWith('音声再生エラー'))$('skipVoice').disabled=true;else if(v==='待機中')$('skipVoice').disabled=false;},onFinish:()=>{$('skipVoice').disabled=true;}});
 function applySettings(){player.setVolume(s.volume);sound.setVolumes(s.bgmVolume,s.seVolume);$('bgmVolume').value=Math.round(s.bgmVolume*100);$('bgmVolumeText').textContent=Math.round(s.bgmVolume*100)+'%';$('seVolume').value=Math.round(s.seVolume*100);$('seVolumeText').textContent=Math.round(s.seVolume*100)+'%';$('volume').value=Math.round(s.volume*100);$('volumeText').textContent=Math.round(s.volume*100)+'%';$('subToggle').checked=s.subtitles;$('subtitle').style.visibility=s.subtitles?'visible':'hidden';}
 applySettings();updateStats();save();
 for(let i=0;i<8;i++){let petal=document.createElement('span');petal.className='petal';petal.style.left=(15+i*11)+'%';petal.style.animationDelay=(-i*1.3)+'s';petal.style.animationDuration=(11+i%3*2)+'s';$('game').append(petal);}
 function stopVoice(){speechToken++;player.stop();$('skipVoice').disabled=true;}
-function speak(keys){let ids=[];for(const k of keys)ids.push(...player.eventIds(k).filter(id=>k!=='intro'||GALLERY_ITEMS.length===7||id!=='004'));if(!ids.length)return Promise.resolve(true);const token=++speechToken;return player.play(ids).then(ok=>{if(token===speechToken&&ok){$('voiceStatus').textContent='';$('skipVoice').disabled=true;}return ok;});}
+function speakIds(ids,options={}){
+ if(!ids.length)return Promise.resolve(true);
+ const token=++speechToken;
+ return player.play(ids,options).then(ok=>{if(token===speechToken){$('skipVoice').disabled=true;if(ok)$('voiceStatus').textContent='';}return ok;});
+}
+function speak(keys,options={}){
+ let ids=[];for(const k of keys)ids.push(...player.eventIds(k).filter(id=>k!=='intro'||GALLERY_ITEMS.length===7||id!=='004'));
+ return speakIds(ids,options);
+}
+function clearIdleVoice(){clearTimeout(idleVoiceTimer);idleVoiceTimer=null;}
+function armIdleVoice(){
+ clearIdleVoice();
+ if(screen!=='main'||busy||idleVoiceSpoken)return;
+ idleVoiceTimer=setTimeout(()=>{
+  if(screen!=='main'||busy||idleVoiceSpoken)return;
+  if(player.session){armIdleVoice();return;}
+  idleVoiceSpoken=true;speak(['ready']);
+ },USAGI_VOICE_TIMING.idleMs);
+}
+function maybeAfterComplete(){
+ if(unlockedCount(s)!==GALLERY_ITEMS.length||s.afterCompleteVoicePlayed)return false;
+ s.afterCompleteVoicePlayed=true;save();speak(['afterComplete']);return true;
+}
 function sayStatic(text){$('subtitle').textContent=text;}
-function show(which){if(which!=='result'&&!busy)clearDrawEffects();$('fullArtModal').hidden=true;screen=which;for(const name of ['title','result','gallery','image','settings'])$(name+'Modal').hidden=name!==which;const isMain=which==='main';$('drawBtn').disabled=!isMain||busy;$('galleryBtn').disabled=busy;$('settingsBtn').disabled=busy;$('homeBtn').disabled=busy||which==='title';if(which==='title'||which==='settings')$('caption').hidden=true;else $('caption').hidden=false;if(which==='title')titleEntrance();}
-function main({ready=false}={}){current=null;show('main');rig.pose('A');rig.expression('normal');if(ready)speak(['ready']);else sayStatic('おみくじを引いてみる？');}
-async function start(){if(busy)return;finishTitle();startBgm();stopVoice();show('main');if(!s.introSeen){s.introSeen=true;save();const token=speechToken+1;await speak(['intro']);if(screen==='main'&&!busy&&speechToken===token)speak(['ready']);}else speak(['ready']);}
+function show(which){clearIdleVoice();if(which!=='result'&&!busy)clearDrawEffects();$('fullArtModal').hidden=true;screen=which;for(const name of ['title','result','gallery','image','settings'])$(name+'Modal').hidden=name!==which;const isMain=which==='main';$('drawBtn').disabled=!isMain||busy;$('galleryBtn').disabled=busy;$('settingsBtn').disabled=busy;$('homeBtn').disabled=busy||which==='title';if(which==='title'||which==='settings')$('caption').hidden=true;else $('caption').hidden=false;if(which==='title')titleEntrance();}
+function main({allowFarewell=true}={}){
+ current=null;show('main');rig.pose('A');rig.expression('normal');
+ sayStatic('おみくじを引いてみる？');idleVoiceSpoken=false;
+ if(allowFarewell)maybeAfterComplete();
+ armIdleVoice();
+}
+function start(){
+ if(busy)return;finishTitle();startBgm();stopVoice();main({allowFarewell:false});
+ if(!s.introSeen){s.introSeen=true;save();speak(['intro']);}
+ else if(!maybeAfterComplete())speak(['ready']);
+}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 function reduced(){return typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;}
 // Start with the background; the cutout, logo and controls enter in sequence.
@@ -43,8 +74,8 @@ for(let i=0;i<13;i++){
 }
 $('titleSkip').onclick=()=>{finishTitle();startBgm();};
 $('titleSound').onclick=startBgm;
-document.addEventListener('pointerdown',()=>{if(!sound.started)startBgm();},{passive:true});
-document.addEventListener('keydown',()=>{if(!sound.started)startBgm();});
+document.addEventListener('pointerdown',()=>{if(!sound.started)startBgm();if(screen==='main'&&!busy)armIdleVoice();},{passive:true});
+document.addEventListener('keydown',()=>{if(!sound.started)startBgm();if(screen==='main'&&!busy)armIdleVoice();});
 document.addEventListener('click',e=>{const b=e.target.closest?.('button');if(b&&!b.disabled&&b.id!=='drawSkip')sound.play('click',.43);},true);
 const rankFX=[
  {color:'#a9acbd',flash:'#b6bac655',count:8,rings:0},
@@ -125,8 +156,8 @@ async function draw(){
  current=outcome;showResult(outcome);
  if(control.skipped){clearDrawEffects();sound.play('bell',.48);}
  else{revealTimer=setTimeout(clearDrawEffects,1700);}
- const milestones=usagiMilestoneEvents(outcome);
- speak([result.id,outcome.isNew?'new':'duplicate',...milestones]);
+ const ids=planResultVoices(outcome,USAGI_VOICES);
+ speakIds(ids,{leadMs:USAGI_VOICE_TIMING.resultLeadMs,gapBefore:{'038':USAGI_VOICE_TIMING.completeFinalGapMs}});
 }
 function showResult(outcome){
  const f=outcome.fortune,item=outcome.illustration;const rank=$('rankText');
@@ -176,13 +207,20 @@ function openViewer(item,from){
  viewerFortune=item;viewerReturn=from;fillArt($('viewerArt'),item);
  $('viewerRank').textContent=item.name;$('viewerTitle').textContent=item.title;
  $('viewerCount').textContent='取得回数：'+pictureCount(s,item)+' 回';$('viewerDraw').hidden=from!=='result';
- show('image');if(from==='gallery'){stopVoice();sayStatic(item.title);}
+ stopVoice();show('image');sayStatic(item.title);
+ const isNew=s.newVoicePending.includes(item.id);
+ const almost=s.almostVoicePending===item.id&&unlockedCount(s)===GALLERY_ITEMS.length-1;
+ if(isNew)s.newVoicePending=s.newVoicePending.filter(id=>id!==item.id);
+ if(s.almostVoicePending===item.id)s.almostVoicePending=null;
+ if(isNew||almost)save();
+ const ids=planViewerVoices({isNew,almost},USAGI_VOICES);
+ if(ids.length)speakIds(ids);
 }
 function zoomViewer(){if(screen!=='image'||!viewerFortune)return;fillArt($('fullArt'),viewerFortune);$('fullArtTitle').textContent=viewerFortune.name+'　'+viewerFortune.title;$('fullArtModal').hidden=false;}
 function closeZoom(){$('fullArtModal').hidden=true;$('fullArt').replaceChildren();}
-function closeViewer(){closeZoom();if(viewerReturn==='result'&&current){showResult(current);}else{renderGallery();show('gallery');}}
+function closeViewer(){stopVoice();closeZoom();if(viewerReturn==='result'&&current){showResult(current);}else{renderGallery();show('gallery');}}
 function closeGallery(){stopVoice();if(galleryReturn==='title')show('title');else main();}
-function finishResult(){stopVoice();main({ready:true});}
+function finishResult(){stopVoice();main();}
 function openSettings(){if(busy)return;settingsReturn=screen;stopVoice();show('settings');}
 function closeSettings(){if(settingsReturn==='result'&&current)showResult(current);else if(settingsReturn==='gallery'){renderGallery();show('gallery');}else if(settingsReturn==='image')show('image');else if(settingsReturn==='title')show('title');else main();}
 $('titleSettings').onclick=$('settingsBtn').onclick=openSettings;
@@ -208,7 +246,7 @@ $('seVolume').oninput=()=>{s.seVolume=Number($('seVolume').value)/100;applySetti
 $('seVolume').onchange=()=>sound.play('click',.6);
 $('subToggle').onchange=()=>{s.subtitles=$('subToggle').checked;applySettings();save();};
 $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if($('game').requestFullscreen)await $('game').requestFullscreen();else $('saveStatus').textContent='このブラウザでは全画面表示に対応していません。';}catch(e){$('saveStatus').textContent='全画面表示に切り替えられませんでした。';}};
-$('introBtn').onclick=()=>{stopVoice();s.introSeen=true;save();main();speak(['intro']);};
+$('introBtn').onclick=()=>{stopVoice();s.introSeen=true;save();main({allowFarewell:false});speak(['intro']);};
 $('exportSave').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(s,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='usagi_omikuji_save.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
 $('importSave').onclick=()=>$('fileInput').click();
 $('fileInput').onchange=async()=>{const file=$('fileInput').files[0];if(!file)return;try{const next=validateState(JSON.parse(await file.text()));if(confirm('現在の記録を読み込んだセーブで上書きしますか？')){s=next;save();applySettings();$('saveStatus').textContent='セーブを読み込みました。';settingsReturn='main';current=null;}}catch(e){$('saveStatus').textContent='読み込み失敗：'+e.message;}finally{$('fileInput').value='';}};

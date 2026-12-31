@@ -1,4 +1,16 @@
 /* Offline VOICEVOX WAV playback + subtitle and precomputed 3-state lip sync. */
+const USAGI_VOICE_TIMING=Object.freeze({gapMs:2500,resultLeadMs:1000,completeFinalGapMs:3000,duplicateChance:0.15,viewCommentChance:0.20,idleMs:30000});
+function voiceWait(ms,signal){
+ if(signal.aborted)return Promise.resolve(false);
+ if(ms<=0)return Promise.resolve(true);
+ return new Promise(resolve=>{
+  let timer;
+  const finish=ok=>{clearTimeout(timer);signal.removeEventListener('abort',abort);resolve(ok);};
+  const abort=()=>finish(false);
+  signal.addEventListener('abort',abort,{once:true});
+  timer=setTimeout(()=>finish(true),ms);
+ });
+}
 class UsagiVoicePlayer {
  constructor(rig,data,{audio=new Audio(),subtitle=null,onLine=()=>{},onStatus=()=>{},onFinish=()=>{},raf=(callback)=>window.requestAnimationFrame(callback),now=()=>performance.now()}={}){
   this.rig=rig;this.data=data;this.audio=audio;this.subtitle=subtitle;this.onLine=onLine;this.onStatus=onStatus;this.onFinish=onFinish;this.raf=raf;this.now=now;this.resolveAsset=(path)=>typeof USAGI_EMBEDDED_ASSETS!=='undefined'?USAGI_EMBEDDED_ASSETS[path]||path:path;
@@ -13,12 +25,16 @@ class UsagiVoicePlayer {
   if(this.session){this.session.abort();this.session=null}
   this.audio.pause();this.line=null;this.rig.setTalking(0);if(this.subtitle)this.subtitle.textContent='';this.onStatus('停止');
  }
- async play(ids){
+ async play(ids,{leadMs=0,gapMs=USAGI_VOICE_TIMING.gapMs,gapBefore={}}={}){
   if(!Array.isArray(ids)||!ids.length||ids.some(id=>!this.data.lines[id]))throw Error('Unknown voice ID');
   this.stop();const controller=new AbortController();this.session=controller;let completed=false;
   try{
-   for(let idx=0;idx<ids.length;idx++){if(controller.signal.aborted)return false;
-    const line=this.data.lines[ids[idx]];await this.one(line,controller.signal);if(controller.signal.aborted)return false;
+   if(leadMs>0){this.onStatus('待機中');if(!await voiceWait(leadMs,controller.signal))return false;}
+   for(let idx=0;idx<ids.length;idx++){
+    if(controller.signal.aborted)return false;
+    const line=this.data.lines[ids[idx]];
+    if(idx>0){this.onStatus('待機中');if(!await voiceWait(gapBefore[line.id]??gapMs,controller.signal))return false;}
+    await this.one(line,controller.signal);if(controller.signal.aborted)return false;
    }
    completed=true;return true;
   } catch(e){if(!controller.signal.aborted){this.onStatus('音声再生エラー：'+e.message);return false}return false}
@@ -55,11 +71,27 @@ class UsagiVoicePlayer {
  }
 }
 if(typeof window!=='undefined')window.UsagiVoicePlayer=UsagiVoicePlayer;
-/* Call from game after the draw state is updated. Avoid repeated collection milestones. */
-function usagiMilestoneEvents({total=0,consecutiveDaikyo=0,newlyCompleted=false,wasComplete=false,newlySixExceptDaikichi=false}={}){
- const result=[];
- if(newlyCompleted)result.push('complete');else if(wasComplete)result.push('afterComplete');else if(newlySixExceptDaikichi)result.push('almost');
- if(consecutiveDaikyo===3)result.push('daikyo3');if(consecutiveDaikyo===5)result.push('daikyo5');
- if([10,50,100].includes(total))result.push('draw'+total);
- return result;
+/* At most one special event replaces the second fortune line. */
+function usagiMilestoneEvents({total=0,consecutiveDaikyo=0,newlyCompleted=false}={}){
+ if(newlyCompleted)return ['complete'];
+ if(consecutiveDaikyo===5)return ['daikyo5'];
+ if(consecutiveDaikyo===3)return ['daikyo3'];
+ if([10,50,100].includes(total))return ['draw'+total];
+ return [];
 }
+function randomVoice(ids,random=Math.random){return ids[Math.min(ids.length-1,Math.max(0,Math.floor(random()*ids.length)))];}
+function planResultVoices(outcome,data,random=Math.random){
+ const rank=data.events[outcome.fortune.id].ids;
+ const special=usagiMilestoneEvents(outcome)[0];
+ if(special)return [rank[0],...data.events[special].ids];
+ if(!outcome.isNew&&random()<USAGI_VOICE_TIMING.duplicateChance)return [rank[0],randomVoice(data.events.duplicate.ids,random)];
+ return [...rank];
+}
+function planViewerVoices({isNew=false,almost=false}={},data,random=Math.random){
+ const ids=[];
+ if(isNew)ids.push(...data.events.new.ids);
+ if(almost)ids.push(...data.events.almost.ids);
+ else if(random()<USAGI_VOICE_TIMING.viewCommentChance)ids.push(...data.events.viewComment.ids);
+ return ids;
+}
+if(typeof module!=='undefined')module.exports={UsagiVoicePlayer,voiceWait,USAGI_VOICE_TIMING,usagiMilestoneEvents,planResultVoices,planViewerVoices};

@@ -29,7 +29,7 @@ function createCatalog(raw=[]){
  return result;
 }
 const GALLERY_ITEMS=createCatalog(typeof USAGI_GALLERY!=='undefined'?USAGI_GALLERY:[]);
-const freshState=()=>({version:2,counts:Object.fromEntries(FORTUNES.map(f=>[f.id,0])),imageCounts:{},consecutiveDaikyo:0,introSeen:false,volume:0.85,bgmVolume:0.30,seVolume:0.58,subtitles:true});
+const freshState=()=>({version:2,counts:Object.fromEntries(FORTUNES.map(f=>[f.id,0])),imageCounts:{},consecutiveDaikyo:0,introSeen:false,volume:0.85,bgmVolume:0.30,seVolume:0.58,subtitles:true,newVoicePending:[],almostVoicePending:null,afterCompleteVoicePlayed:false});
 const totalDraws=s=>FORTUNES.reduce((a,f)=>a+s.counts[f.id],0);
 const pictureCount=(s,item)=>s.imageCounts[item.id]||0;
 const unlockedCount=(s,catalog=GALLERY_ITEMS)=>catalog.filter(item=>pictureCount(s,item)>0).length;
@@ -49,7 +49,12 @@ function validateState(s){
   }
  }
  n.introSeen=s.introSeen===true;n.consecutiveDaikyo=Number.isSafeInteger(s.consecutiveDaikyo)?Math.max(0,Math.min(n.counts.daikyo,s.consecutiveDaikyo)):0;
- n.volume=typeof s.volume==='number'&&Number.isFinite(s.volume)?Math.min(1,Math.max(0,s.volume)):0.85;n.bgmVolume=typeof s.bgmVolume==='number'&&Number.isFinite(s.bgmVolume)?Math.min(1,Math.max(0,s.bgmVolume)):0.30;n.seVolume=typeof s.seVolume==='number'&&Number.isFinite(s.seVolume)?Math.min(1,Math.max(0,s.seVolume)):0.58;n.subtitles=s.subtitles!==false;return n;
+ n.volume=typeof s.volume==='number'&&Number.isFinite(s.volume)?Math.min(1,Math.max(0,s.volume)):0.85;n.bgmVolume=typeof s.bgmVolume==='number'&&Number.isFinite(s.bgmVolume)?Math.min(1,Math.max(0,s.bgmVolume)):0.30;n.seVolume=typeof s.seVolume==='number'&&Number.isFinite(s.seVolume)?Math.min(1,Math.max(0,s.seVolume)):0.58;n.subtitles=s.subtitles!==false;
+ // Added fields are optional so existing v1/v2 saves keep their original counts.
+ n.newVoicePending=Array.isArray(s.newVoicePending)?[...new Set(s.newVoicePending.filter(id=>typeof id==='string'&&Object.hasOwn(n.imageCounts,id)&&n.imageCounts[id]>0))]:[];
+ n.almostVoicePending=typeof s.almostVoicePending==='string'&&Object.hasOwn(n.imageCounts,s.almostVoicePending)&&n.imageCounts[s.almostVoicePending]>0?s.almostVoicePending:null;
+ n.afterCompleteVoicePlayed=s.afterCompleteVoicePlayed===true;
+ return n;
 }
 function chooseFortune(random=Math.random){let v=random()*100;for(const f of FORTUNES){v-=f.weight;if(v<0)return f;}return FORTUNES.at(-1);}
 function chooseIllustration(f,random=Math.random,catalog=GALLERY_ITEMS){
@@ -61,7 +66,11 @@ function recordDraw(s,f,item,catalog=GALLERY_ITEMS){
  const before=unlockedCount(s,catalog),wasComplete=before===catalog.length,isNew=pictureCount(s,item)===0;
  s.counts[f.id]++;s.imageCounts[item.id]=pictureCount(s,item)+1;
  s.consecutiveDaikyo=f.id==='daikyo'?s.consecutiveDaikyo+1:0;
- const after=unlockedCount(s,catalog);
- return {fortune:f,illustration:item,isNew,total:totalDraws(s),consecutiveDaikyo:s.consecutiveDaikyo,newlyCompleted:!wasComplete&&after===catalog.length,wasComplete,newlySixExceptDaikichi:before<catalog.length-1&&after===catalog.length-1};
+ const after=unlockedCount(s,catalog),newlyCompleted=!wasComplete&&after===catalog.length,newlySixExceptDaikichi=before<catalog.length-1&&after===catalog.length-1;
+ if(!Array.isArray(s.newVoicePending))s.newVoicePending=[];
+ if(isNew&&!s.newVoicePending.includes(item.id))s.newVoicePending.push(item.id);
+ if(newlySixExceptDaikichi)s.almostVoicePending=item.id;
+ if(newlyCompleted){s.almostVoicePending=null;s.afterCompleteVoicePlayed=false;}
+ return {fortune:f,illustration:item,isNew,total:totalDraws(s),consecutiveDaikyo:s.consecutiveDaikyo,newlyCompleted,wasComplete,newlySixExceptDaikichi};
 }
 if(typeof module!=='undefined')module.exports={FORTUNES,createCatalog,freshState,totalDraws,pictureCount,unlockedCount,validateState,chooseFortune,chooseIllustration,recordDraw};
