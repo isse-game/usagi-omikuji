@@ -1,0 +1,147 @@
+{
+  "width": 1024,
+  "height": 1536,
+  "order": [
+    "cheeks",
+    "eyes",
+    "brows",
+    "mouth"
+  ],
+  "poses": {
+    "A": "自然立ち",
+    "B": "口元に手"
+  },
+  "partLabels": {
+    "eyes": "目",
+    "brows": "眉",
+    "mouth": "口",
+    "cheeks": "頬"
+  },
+  "parts": {
+    "eyes": {
+      "normal": "通常",
+      "half": "半閉じ",
+      "closed": "閉じ目",
+      "smile": "笑い目",
+      "surprise": "驚き",
+      "worried": "困り",
+      "annoyed": "ジト目",
+      "comic": "コミカル"
+    },
+    "brows": {
+      "normal": "通常",
+      "worried": "困り眉",
+      "surprise": "驚き眉",
+      "smile": "笑顔眉",
+      "angry": "不満眉"
+    },
+    "mouth": {
+      "normal": "閉じ口",
+      "half": "半開き",
+      "open": "開き口",
+      "smile": "微笑み",
+      "smile2": "笑顔",
+      "surprise": "驚き",
+      "worried": "困り口",
+      "smile_half": "笑顔・半開き",
+      "smile_open": "笑顔・開き"
+    },
+    "cheeks": {
+      "normal": "通常",
+      "blush": "薄い赤面",
+      "strong": "赤面"
+    }
+  },
+  "presets": {
+    "normal": {
+      "label": "通常",
+      "parts": {
+        "eyes": "normal",
+        "brows": "normal",
+        "mouth": "normal",
+        "cheeks": "normal"
+      }
+    },
+    "gentle": {
+      "label": "微笑み",
+      "parts": {
+        "eyes": "normal",
+        "brows": "normal",
+        "mouth": "smile",
+        "cheeks": "normal"
+      }
+    },
+    "happy": {
+      "label": "喜び",
+      "parts": {
+        "eyes": "smile",
+        "brows": "smile",
+        "mouth": "smile2",
+        "cheeks": "normal"
+      }
+    },
+    "surprise": {
+      "label": "驚き",
+      "parts": {
+        "eyes": "surprise",
+        "brows": "surprise",
+        "mouth": "surprise",
+        "cheeks": "normal"
+      }
+    },
+    "worried": {
+      "label": "困り",
+      "parts": {
+        "eyes": "worried",
+        "brows": "worried",
+        "mouth": "worried",
+        "cheeks": "normal"
+      }
+    },
+    "sleepy": {
+      "label": "呆れ・眠気",
+      "parts": {
+        "eyes": "half",
+        "brows": "normal",
+        "mouth": "normal",
+        "cheeks": "normal"
+      }
+    },
+    "closed": {
+      "label": "閉じ目",
+      "parts": {
+        "eyes": "closed",
+        "brows": "normal",
+        "mouth": "normal",
+        "cheeks": "normal"
+      }
+    },
+    "annoyed": {
+      "label": "呆れ・不満",
+      "parts": {
+        "eyes": "annoyed",
+        "brows": "angry",
+        "mouth": "worried",
+        "cheeks": "normal"
+      }
+    },
+    "comic": {
+      "label": "コミカル",
+      "parts": {
+        "eyes": "comic",
+        "brows": "normal",
+        "mouth": "surprise",
+        "cheeks": "normal"
+      }
+    },
+    "shy": {
+      "label": "照れ",
+      "parts": {
+        "eyes": "half",
+        "brows": "worried",
+        "mouth": "normal",
+        "cheeks": "strong"
+      }
+    }
+  }
+}

@@ -1,0 +1,726 @@
+{
+  "version": 3,
+  "stepMs": 40,
+  "credits": "VOICEVOX:中国うさぎ",
+  "events": {
+    "intro": {
+      "label": "初回説明",
+      "mode": "sequence",
+      "ids": [
+        "001",
+        "002",
+        "003",
+        "004",
+        "005",
+        "006"
+      ]
+    },
+    "ready": {
+      "label": "抽選前（ランダム）",
+      "mode": "random",
+      "ids": [
+        "007",
+        "008",
+        "009",
+        "010",
+        "011"
+      ]
+    },
+    "drawing": {
+      "label": "抽選中",
+      "mode": "sequence",
+      "ids": [
+        "012"
+      ]
+    },
+    "daikyo": {
+      "label": "大凶",
+      "mode": "sequence",
+      "ids": [
+        "013",
+        "014"
+      ]
+    },
+    "kyo": {
+      "label": "凶",
+      "mode": "sequence",
+      "ids": [
+        "015",
+        "016"
+      ]
+    },
+    "suekichi": {
+      "label": "末吉",
+      "mode": "sequence",
+      "ids": [
+        "017",
+        "018"
+      ]
+    },
+    "kichi": {
+      "label": "吉",
+      "mode": "sequence",
+      "ids": [
+        "019",
+        "020"
+      ]
+    },
+    "shokichi": {
+      "label": "小吉",
+      "mode": "sequence",
+      "ids": [
+        "021",
+        "022"
+      ]
+    },
+    "chukichi": {
+      "label": "中吉",
+      "mode": "sequence",
+      "ids": [
+        "023",
+        "024"
+      ]
+    },
+    "daikichi": {
+      "label": "大吉",
+      "mode": "sequence",
+      "ids": [
+        "025",
+        "026"
+      ]
+    },
+    "new": {
+      "label": "初獲得",
+      "mode": "sequence",
+      "ids": [
+        "027",
+        "028"
+      ]
+    },
+    "duplicate": {
+      "label": "重複",
+      "mode": "sequence",
+      "ids": [
+        "029",
+        "030"
+      ]
+    },
+    "gallery": {
+      "label": "ギャラリー入室",
+      "mode": "sequence",
+      "ids": [
+        "031",
+        "032"
+      ]
+    },
+    "locked": {
+      "label": "未解放画像",
+      "mode": "sequence",
+      "ids": [
+        "033",
+        "034"
+      ]
+    },
+    "complete": {
+      "label": "全7種コンプリート",
+      "mode": "sequence",
+      "ids": [
+        "035",
+        "036",
+        "037",
+        "038"
+      ]
+    },
+    "draw10": {
+      "label": "10回目",
+      "mode": "sequence",
+      "ids": [
+        "039"
+      ]
+    },
+    "draw50": {
+      "label": "50回目",
+      "mode": "sequence",
+      "ids": [
+        "040"
+      ]
+    },
+    "draw100": {
+      "label": "100回目",
+      "mode": "sequence",
+      "ids": [
+        "041"
+      ]
+    },
+    "daikyo3": {
+      "label": "大凶3連続",
+      "mode": "sequence",
+      "ids": [
+        "042"
+      ]
+    },
+    "daikyo5": {
+      "label": "大凶5連続",
+      "mode": "sequence",
+      "ids": [
+        "043"
+      ]
+    },
+    "almost": {
+      "label": "大吉以外を収集",
+      "mode": "sequence",
+      "ids": [
+        "044"
+      ]
+    },
+    "afterComplete": {
+      "label": "コンプリート後の抽選",
+      "mode": "sequence",
+      "ids": [
+        "045"
+      ]
+    }
+  },
+  "lines": {
+    "001": {
+      "id": "001",
+      "event": "intro",
+      "file": "audio/001.wav",
+      "originalFilename": "001_中国うさぎ（ノーマル）_いらっしゃい、おみ….wav",
+      "subtitle": "……いらっしゃい。おみくじ、引いていく？",
+      "pose": "A",
+      "expression": "normal",
+      "duration": 2.5493,
+      "mouth": "1112222111122222110001100011011222221112112211222101222111222100",
+      "subtitleSource": "ファイル名＋元台本（省略部分は未確認）"
+    },
+    "002": {
+      "id": "002",
+      "event": "intro",
+      "file": "audio/002.wav",
+      "originalFilename": "002_中国うさぎ（ノーマル）_ここのおみくじは、….wav",
+      "subtitle": "ここのおみくじは、ちょっと変わってる。",
+      "pose": "A",
+      "expression": "normal",
+      "duration": 2.8907,
+      "mouth": "0001210122222222222012211212211000000001100112100121012212210002222211000",
+      "subtitleSource": "ファイル名＋元台本（省略部分は未確認）"
+    },
+    "003": {
+      "id": "003",
+      "event": "intro",
+      "file": "audio/003.wav",
+      "originalFilename": "003_中国うさぎ（ノーマル）_運勢に応じて、私の….wav",
+      "subtitle": "運勢に応じて、私の特別な写真が手に入るらしい。",
+      "pose": "B",
+      "expression": "gentle",
+      "duration": 5.0453,
+      "mouth": "0012222112222222221222211111221100011000011100011102211122222112101211211122222211211112222222102222221122222222221111222111000",
+      "subtitleSource": "ファイル名＋元台本（省略部分は未確認）"
+    },
+    "004": {
+      "id": "004",
+      "event": "intro",
+      "file": "audio/004.wav",
+      "originalFilename": "004_中国うさぎ（ノーマル）_全部で7種類、集め….wav",
+      "subtitle": "全部で7種類。集めた写真は、ギャラリーでいつでも見られるよ。",
+      "pose": "A",
+      "expression": "normal",
+      "duration": 5.7173,
+      "mouth": "10012222212212222112222112212221111000000000110111112222211221112111122222111110000000000001222222122221122221001221222222222122222222212211110",
+      "subtitleSource": "ファイル名＋元台本（省略部分は未確認）"
+    },
+    "005": {
+      "id": "005",
+      "event": "intro",
+      "file": "audio/005.wav",
+      "originalFilename": "005_中国うさぎ（ノーマル）_ちなみに、大吉はめ….wav",
+      "subtitle": "ちなみに、大吉はめったに出ない。",
+      "pose": "B",
+      "expression": "sleepy",
+      "duration": 3.0293,
+      "mouth": "0001122222222222211000000000000022221001111222222222100122222111112111211000",
+      "subtitleSource": "ファイル名＋元台本（省略部分は未確認）"
+    },
+    "006": {
+      "id": "006",
+      "event": "intro",
+      "file": "audio/006.wav",
+      "originalFilename": "006_中国うさぎ（ノーマル）_まあ、頑張って.wav",
+      "subtitle": "まあ、頑張って。",
+      "pose": "A",
+      "expression": "gentle",
+      "duration": 1.9307,
+      "mouth": "0012222221111100011100001100012222222211102211000",
+      "subtitleSource": "ファイル名で確認"
+    },
+    "007": {
+      "id": "007",
+      "event": "ready",
+      "file": "audio/007.wav",
+      "originalFilename": "007_中国うさぎ（ノーマル）_さあ、今年の運勢を….wav",
+      "subtitle": "さあ、今年の運勢を占ってみよう。",
+      "pose": "A",
+      "expression": "gentle",
+      "duration": 3.4667,
+      "mouth": "000111222211110000000000000011002211122222222221112222111111122222210022222222211111110",
+      "subtitleSource": "ファイル名の「今年」優先・末尾は台本補完"
+    },
+    "008": {
+      "id": "008",
+      "event": "ready",
+      "file": "audio/008.wav",
+      "originalFilename": "008_中国うさぎ（ノーマル）_好きなタイミングで….wav",
+      "subtitle": "好きなタイミングで引いてね。",
+      "pose": "A",
+      "expression": "normal",
+      "duration": 2.1227,
+      "mouth": "000111111222221012222222222212212111121111122222211000",
+      "subtitleSource": "ファイル名＋元台本（省略部分は未確認）"
+    },
+    "009": {
+      "id": "009",
+      "event": "ready",
+      "file": "audio/009.wav",
+      "originalFilename": "009_中国うさぎ（ノーマル）_大吉が出るといいね….wav",
+      "subtitle": "大吉が出るといいね。……たぶん出ないけど。",
+      "pose": "B",
+      "expression": "sleepy",
+      "duration": 3.3173,
+      "mouth": "01122221101111221222122221012222222211110011110000012211222222112222211112212111110",
+      "subtitleSource": "ファイル名＋元台本（省略部分は未確認）"
+    },
+    "010": {
+      "id": "010",
+      "event": "ready",
+      "file": "audio/010.wav",
+      "originalFilename": "010_中国うさぎ（ノーマル）_運命は、その箱の中に.wav",
+      "subtitle": "運命は、その箱の中に。",
+      "pose": "A",
+      "expression": "normal",
+      "duration": 2.5707,
+      "mouth": "00122222221111111110000011111011112222112111222222221112222211000",
+      "subtitleSource": "ファイル名で確認"
+    },
+    "011": {
+      "id": "011",
+      "event": "ready",
+      "file": "audio/011.wav",
+      "originalFilename": "011_中国うさぎ（ノーマル）_そんなに見つめても….wav",
+      "subtitle": "そんなに見つめても、確率は変わらないよ。",
+      "pose": "B",
+      "expression": "annoyed",
+      "duration": 3.8827,
+      "mouth": "10111122222222222222211122222112222111110110111100000111012222211121111011212222222222221222211110",
+      "subtitleSource": "ファイル名＋元台本（省略部分は未確認）"
+    },
+    "012": {
+      "id": "012",
+      "event": "drawing",
+      "file": "audio/012.wav",
+      "originalFilename": "012_中国うさぎ（ノーマル）_さてさて、あなたの….wav",
+      "subtitle": "さてさて、あなたの運勢は……？",
+      "pose": "B",
+      "expression": "normal",
+      "duration": 2.688,
+      "mouth": "10111211122112211221111111111110111222221122222122222112222112211110",
+      "subtitleSource": "ファイル名＋元台本（省略部分は未確認）"
+    },
+    "013": {
+      "id": "013",
+      "event": "daikyo",
+      "file": "audio/013.wav",
+      "originalFilename": "013_中国うさぎ（ノーマル）_大凶、見事なまでの….wav",
+      "subtitle": "大凶。見事なまでの大凶。",
+      "pose": "A",
+      "expression": "annoyed",
+      "duration": 3.008,
+      "mouth": "1112222111112222211110111111100222122211222222222122222211222111112122211110",
+      "subtitleSource": "ファイル名＋元台本（省略部分は未確認）"
+    },
+    "014": {
+      "id": "014",
+      "event": "daikyo",
+      "file": "audio/014.wav",
+      "originalFilename": "014_中国うさぎ（ノーマル）_逆にすごい……と言….wav",
+      "subtitle": "逆にすごい……と言いたいけど、ここでは普通だよ。",
+      "pose": "B",
+      "expression": "sleepy",
+      "duration": 4.6613,
+      "mouth": "111122111222222112212222111000000000011110112222221112222111121111111011111100000111122122222111111112222122222221110",
+      "subtitleSource": "ファイル名＋元台本（省略部分は未確認）"
+    },
+    "015": {
+      "id": "015",
+      "event": "kyo",
+      "file": "audio/015.wav",
+      "originalFilename": "015_中国うさぎ（ノーマル）_凶だね、まあ、大凶….wav",
+      "subtitle": "凶だね。まあ、大凶じゃないだけマシ。",
+      "pose": "A",
+      "expression": "worried",
+      "duration": 4.0,
+      "mouth": "1011222221222211110011011001111111121111111111100000111000222221112222221222222221211122211112111101",
+      "subtitleSource": "ファイル名＋元台本（省略部分は未確認）"
+    },
+    "016": {
+      "id": "016",
+      "event": "kyo",
+      "file": "audio/016.wav",
+      "originalFilename": "016_中国うさぎ（ノーマル）_今日はおとなしくし….wav",
+      "subtitle": "今日はおとなしくしておこう。",
+      "pose": "A",
+      "expression": "normal",
+      "duration": 2.1013,
+      "mouth": "11112222222211111012222212112222211222111112222111111",
+      "subtitleSource": "ファイル名＋元台本（省略部分は未確認）"
+    },
+    "017": {
+      "id": "017",
+      "event": "suekichi",
+      "file": "audio/017.wav",
+      "originalFilename": "017_中国うさぎ（ノーマル）_末吉、これから良く….wav",
+      "subtitle": "末吉。これから良くなる……かもしれない。",
+      "pose": "A",
+      "expression": "normal",
+      "duration": 4.2027,
+      "mouth": "1111112222111111222111111111011100011222221122222222211222222111101111110001110112222222222122222222211111",
+      "subtitleSource": "ファイル名＋元台本（省略部分は未確認）"
+    },
+    "018": {
+      "id": "018",
+      "event": "suekichi",
+      "file": "audio/018.wav",
+      "originalFilename": "018_中国うさぎ（ノーマル）_希望を捨てちゃダメ….wav",
+      "subtitle": "希望を捨てちゃダメだよ。",
+      "pose": "A",
+      "expression": "gentle",
+      "duration": 1.824,
+      "mouth": "0001111022222221111022211221222221221111111110",
+      "subtitleSource": "ファイル名＋元台本（省略部分は未確認）"
+    },
+    "019": {
+      "id": "019",
+      "event": "kichi",
+      "file": "audio/019.wav",
+      "originalFilename": "019_中国うさぎ（ノーマル）_お、吉だ、悪くないね.wav",
+      "subtitle": "お、吉だ。悪くないね。",
+      "pose": "A",
+      "expression": "gentle",
+      "duration": 2.9973,
+      "mouth": "111221100111111110111111111222122221111111000011101222221112222222222221101",
+      "subtitleSource": "ファイル名で確認"
+    },
+    "020": {
+      "id": "020",
+      "event": "kichi",
+      "file": "audio/020.wav",
+      "originalFilename": "020_中国うさぎ（ノーマル）_平穏な一日が、一番….wav",
+      "subtitle": "平穏な一日が、一番幸せなのかも。",
+      "pose": "B",
+      "expression": "gentle",
+      "duration": 4.096,
+      "mouth": "1111122222222222222222101122222111211111111000001101111101221222222111112221221112222222211122222111110",
+      "subtitleSource": "ファイル名＋元台本（省略部分は未確認）"
+    },
+    "021": {
+      "id": "021",
+      "event": "shokichi",
+      "file": "audio/021.wav",
+      "originalFilename": "021_中国うさぎ（ノーマル）_ショウキチ、なかな….wav",
+      "subtitle": "小吉。なかなかやるね。",
+      "pose": "A",
+      "expression": "gentle",
+      "duration": 2.5707,
+      "mouth": "11111222221111112211101101110111111121112222221222222222222221000",
+      "subtitleSource": "発音表記「ショウキチ」を「小吉」に変換・末尾は台本補完"
+    },
+    "022": {
+      "id": "022",
+      "event": "shokichi",
+      "file": "audio/022.wav",
+      "originalFilename": "022_中国うさぎ（ノーマル）_今日はちょっといい….wav",
+      "subtitle": "今日はちょっといいことがあるかも。",
+      "pose": "A",
+      "expression": "happy",
+      "duration": 2.368,
+      "mouth": "111122222212111122201112222221112112211222222211122222211110",
+      "subtitleSource": "ファイル名＋元台本（省略部分は未確認）"
+    },
+    "023": {
+      "id": "023",
+      "event": "chukichi",
+      "file": "audio/023.wav",
+      "originalFilename": "023_中国うさぎ（ノーマル）_えっ、中吉？　結構….wav",
+      "subtitle": "えっ、中吉？ 結構珍しいよ、それ。",
+      "pose": "B",
+      "expression": "surprise",
+      "duration": 4.7147,
+      "mouth": "1112211111111111111001110122222211111122111111111111110112211111222222222122222222222222222211110111111111112222221101",
+      "subtitleSource": "ファイル名＋元台本（省略部分は未確認）"
+    },
+    "024": {
+      "id": "024",
+      "event": "chukichi",
+      "file": "audio/024.wav",
+      "originalFilename": "024_中国うさぎ（ノーマル）_ちょっとうらやましい.wav",
+      "subtitle": "ちょっとうらやましい。",
+      "pose": "B",
+      "expression": "shy",
+      "duration": 1.472,
+      "mouth": "1001222011221111222222222221222221111",
+      "subtitleSource": "ファイル名で確認"
+    },
+    "025": {
+      "id": "025",
+      "event": "daikichi",
+      "file": "audio/025.wav",
+      "originalFilename": "025_中国うさぎ（ノーマル）_え？大吉！？　本当….wav",
+      "subtitle": "え？ 大吉！？ 本当に出たの？",
+      "pose": "B",
+      "expression": "surprise",
+      "duration": 3.3067,
+      "mouth": "10121101110011000011111122222111111211110111111111111122221122222221221122222221110",
+      "subtitleSource": "ファイル名＋元台本（省略部分は未確認）"
+    },
+    "026": {
+      "id": "026",
+      "event": "daikichi",
+      "file": "audio/026.wav",
+      "originalFilename": "026_中国うさぎ（ノーマル）_すごい…おめでとう….wav",
+      "subtitle": "すごい……おめでとう。今日はきっと、特別な一日になるね。",
+      "pose": "A",
+      "expression": "happy",
+      "duration": 6.016,
+      "mouth": "1011112112222211100000011110011222221221112221111101111100011111122221221101121011122111001111111100111112212211122222221111222221122222222222222211001",
+      "subtitleSource": "ファイル名＋元台本（省略部分は未確認）"
+    },
+    "027": {
+      "id": "027",
+      "event": "new",
+      "file": "audio/027.wav",
+      "originalFilename": "027_中国うさぎ（ノーマル）_新しい写真を手に入….wav",
+      "subtitle": "新しい写真を手に入れたね。",
+      "pose": "A",
+      "expression": "gentle",
+      "duration": 2.368,
+      "mouth": "011110122222111222111111112222222111222222221210111111111000",
+      "subtitleSource": "ファイル名＋元台本（省略部分は未確認）"
+    },
+    "028": {
+      "id": "028",
+      "event": "new",
+      "file": "audio/028.wav",
+      "originalFilename": "028_中国うさぎ（ノーマル）_あんまりじろじろ見….wav",
+      "subtitle": "あんまりじろじろ見ないでね。",
+      "pose": "B",
+      "expression": "shy",
+      "duration": 1.9627,
+      "mouth": "01112222222122112212211211111222222220111111111000",
+      "subtitleSource": "ファイル名＋元台本（省略部分は未確認）"
+    },
+    "029": {
+      "id": "029",
+      "event": "duplicate",
+      "file": "audio/029.wav",
+      "originalFilename": "029_中国うさぎ（ノーマル）_それ、もう持ってる….wav",
+      "subtitle": "それ、もう持ってるよね。",
+      "pose": "A",
+      "expression": "sleepy",
+      "duration": 2.304,
+      "mouth": "1011111212211011111100111111222222222111022222222222221101",
+      "subtitleSource": "ファイル名＋元台本（省略部分は未確認）"
+    },
+    "030": {
+      "id": "030",
+      "event": "duplicate",
+      "file": "audio/030.wav",
+      "originalFilename": "030_中国うさぎ（ノーマル）_残念、もう一回引い….wav",
+      "subtitle": "残念。もう一回、引いてみる？",
+      "pose": "A",
+      "expression": "worried",
+      "duration": 2.8693,
+      "mouth": "101122222222221111000000000011111122222221011122222111222111121111111111",
+      "subtitleSource": "ファイル名＋元台本（省略部分は未確認）"
+    },
+    "031": {
+      "id": "031",
+      "event": "gallery",
+      "file": "audio/031.wav",
+      "originalFilename": "031_中国うさぎ（ノーマル）_ここでは、今まで集….wav",
+      "subtitle": "ここでは、今まで集めた写真が見られるよ。",
+      "pose": "A",
+      "expression": "normal",
+      "duration": 3.808,
+      "mouth": "001111112212221221110111111111111222222221222111112222211211111111222222222222222222222111111110",
+      "subtitleSource": "ファイル名＋元台本（省略部分は未確認）"
+    },
+    "032": {
+      "id": "032",
+      "event": "gallery",
+      "file": "audio/032.wav",
+      "originalFilename": "032_中国うさぎ（ノーマル）_なんで私の写真ばっ….wav",
+      "subtitle": "なんで私の写真ばっかりなのかは、聞かないで。",
+      "pose": "B",
+      "expression": "annoyed",
+      "duration": 3.9253,
+      "mouth": "001222222122111112111122221111111122222221111222222211111111111211100111110000011122222222111111000",
+      "subtitleSource": "ファイル名＋元台本（省略部分は未確認）"
+    },
+    "033": {
+      "id": "033",
+      "event": "locked",
+      "file": "audio/033.wav",
+      "originalFilename": "033_中国うさぎ（ノーマル）_まだ見せてあげない.wav",
+      "subtitle": "まだ見せてあげない。",
+      "pose": "B",
+      "expression": "annoyed",
+      "duration": 1.5573,
+      "mouth": "111222222222212211121111112222212211100",
+      "subtitleSource": "ファイル名で確認"
+    },
+    "034": {
+      "id": "034",
+      "event": "locked",
+      "file": "audio/034.wav",
+      "originalFilename": "034_中国うさぎ（ノーマル）_おみくじで当ててか….wav",
+      "subtitle": "おみくじで当ててからね。",
+      "pose": "A",
+      "expression": "normal",
+      "duration": 1.7173,
+      "mouth": "0112222201221122122211122122112211222221101",
+      "subtitleSource": "ファイル名＋元台本（省略部分は未確認）"
+    },
+    "035": {
+      "id": "035",
+      "event": "complete",
+      "file": "audio/035.wav",
+      "originalFilename": "035_中国うさぎ（ノーマル）_え、全部集めたの？.wav",
+      "subtitle": "え、全部集めたの？",
+      "pose": "B",
+      "expression": "surprise",
+      "duration": 2.2827,
+      "mouth": "1112210111111111111111110122222222211111222221122222111101",
+      "subtitleSource": "ファイル名で確認"
+    },
+    "036": {
+      "id": "036",
+      "event": "complete",
+      "file": "audio/036.wav",
+      "originalFilename": "036_中国うさぎ（ノーマル）_よくもまあ、こんな….wav",
+      "subtitle": "よくもまあ、こんなに何度も引いたね。",
+      "pose": "B",
+      "expression": "sleepy",
+      "duration": 3.1573,
+      "mouth": "0011101122222221111111100011100000001222222222222222222222111112211112222111100",
+      "subtitleSource": "ファイル名＋元台本（省略部分は未確認）"
+    },
+    "037": {
+      "id": "037",
+      "event": "complete",
+      "file": "audio/037.wav",
+      "originalFilename": "037_中国うさぎ（ノーマル）_そんなに私の写真が….wav",
+      "subtitle": "そんなに私の写真が欲しかったの？",
+      "pose": "B",
+      "expression": "shy",
+      "duration": 2.8587,
+      "mouth": "101111222222222222110012111222221111111222222211122111122100121111111101",
+      "subtitleSource": "ファイル名＋元台本（省略部分は未確認）"
+    },
+    "038": {
+      "id": "038",
+      "event": "complete",
+      "file": "audio/038.wav",
+      "originalFilename": "038_中国うさぎ（ノーマル）_コンプリート、おめ….wav",
+      "subtitle": "コンプリート、おめでとう。そして、遊んでくれてありがとう。",
+      "pose": "A",
+      "expression": "happy",
+      "duration": 5.696,
+      "mouth": "11112222111222222211111111101100000110011222221221102221111110110111111111222211222110111111111111111222222221122222112222212212221122111111100",
+      "subtitleSource": "ファイル名＋元台本（省略部分は未確認）"
+    },
+    "039": {
+      "id": "039",
+      "event": "draw10",
+      "file": "audio/039.wav",
+      "originalFilename": "039_中国うさぎ（ノーマル）_結構引くね、おみく….wav",
+      "subtitle": "結構引くね。おみくじ好きなの？",
+      "pose": "A",
+      "expression": "gentle",
+      "duration": 2.9867,
+      "mouth": "111122111112222111111122222111011111111111122221012212221111122222222221111",
+      "subtitleSource": "ファイル名＋元台本（省略部分は未確認）"
+    },
+    "040": {
+      "id": "040",
+      "event": "draw50",
+      "file": "audio/040.wav",
+      "originalFilename": "040_中国うさぎ（ノーマル）_そろそろ常連さんだね.wav",
+      "subtitle": "そろそろ常連さんだね。",
+      "pose": "A",
+      "expression": "gentle",
+      "duration": 1.9093,
+      "mouth": "101112222211121111112222222222112222222222211001",
+      "subtitleSource": "ファイル名で確認"
+    },
+    "041": {
+      "id": "041",
+      "event": "draw100",
+      "file": "audio/041.wav",
+      "originalFilename": "041_中国うさぎ（ノーマル）_もしかして、私に会….wav",
+      "subtitle": "もしかして、私に会いに来てる？",
+      "pose": "B",
+      "expression": "surprise",
+      "duration": 2.8907,
+      "mouth": "1112212211222211121110001110011110011112222222222212222222111111222211000",
+      "subtitleSource": "ファイル名＋元台本（省略部分は未確認）"
+    },
+    "042": {
+      "id": "042",
+      "event": "daikyo3",
+      "file": "audio/042.wav",
+      "originalFilename": "042_中国うさぎ（ノーマル）_お祓い、していく？.wav",
+      "subtitle": "お祓い、していく？",
+      "pose": "B",
+      "expression": "worried",
+      "duration": 1.9413,
+      "mouth": "1122212222222222211110111111001211122211111211110",
+      "subtitleSource": "ファイル名で確認"
+    },
+    "043": {
+      "id": "043",
+      "event": "daikyo5",
+      "file": "audio/043.wav",
+      "originalFilename": "043_中国うさぎ（ノーマル）_逆に才能かもしれない.wav",
+      "subtitle": "逆に才能かもしれない。",
+      "pose": "B",
+      "expression": "comic",
+      "duration": 2.1333,
+      "mouth": "101111101122222112222222221012222211111111111111111000",
+      "subtitleSource": "ファイル名で確認"
+    },
+    "044": {
+      "id": "044",
+      "event": "almost",
+      "file": "audio/044.wav",
+      "originalFilename": "044_中国うさぎ（ノーマル）_あと一つ、ここから….wav",
+      "subtitle": "あと一つ。ここからが長いんだよね。",
+      "pose": "A",
+      "expression": "sleepy",
+      "duration": 3.3173,
+      "mouth": "01121102221111121111111111110000011111111112111222221222222212222222222221222221101",
+      "subtitleSource": "ファイル名＋元台本（省略部分は未確認）"
+    },
+    "045": {
+      "id": "045",
+      "event": "afterComplete",
+      "file": "audio/045.wav",
+      "originalFilename": "045_中国うさぎ（ノーマル）_もう全部集めたのに….wav",
+      "subtitle": "もう全部集めたのに……お茶でも飲んでく？",
+      "pose": "B",
+      "expression": "annoyed",
+      "duration": 3.3387,
+      "mouth": "011222221122222221111112222211222212211110011011000011112212222222222222111111111111",
+      "subtitleSource": "ユーザー確認済み"
+    }
+  }
+}
